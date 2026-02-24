@@ -1,0 +1,19 @@
+name: pihm_analysis
+channels:
+  - defaults # Order matters tried defaults first
+  - conda-forge
+dependencies:
+  - python=3.8.5
+  # - ipython=8.4.0  # Install using pip after the install
+  - jupyter=1.0.0
+  - numpy=1.23.3
+  - pandas=1.4.4
+  - scipy=1.9.3
+  - matplotlib=3.5.3
+  - scikit-learn=1.1.3
+  - seaborn=0.12.0
+  - sympy=1.10.1
+  - statsmodels=0.13.2
+  - pip:                            # Packages installed from PyPI
+    - jedi==0.18.1
+    - arviz==0.15.1
