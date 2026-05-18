@@ -9,6 +9,7 @@ To run the any of the code provided, first install the anaconda environment give
 - `Ichthyophonus_Yukon_Chinook_2021_2024.csv`: This is the raw data that is available at https://doi.org/10.7944/P92U48S6.  Metadata is provided in this
 	repository as well.
 - `split_data.py`: This script takes in `Ichthyophonus_Yukon_Chinook_2021_2024.csv` and splits it by site and year. This puts it in the format we use for the subsequent analyses.
+- The subset of data used for the analyses described in the paper are included in the folders `2022`, `2023`, and `2024`. 
 
 `code/`:
 
