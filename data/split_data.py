@@ -32,18 +32,19 @@ for year in years:
 
         # Extract key columns
         trim_dat = ttdat[['Site', 'FishNumber', 
-                          'StockCountry', 'HistoDensity', 
-                          'HistoDensityAdj', 'QpcrDensity']]
+                          'StockCountry', 'HistoDensity', 'QpcrDensity']]
 
         rename_map = {'Site': 'site', 
                       'FishNumber': 'fish_number',
                       'HistoDensity': 'histo_schizont_per_mm3', 
-                      'HistoDensityAdj': 'histo_schizont_per_mm3_adj',
                       'QpcrDensity': 'copies_per_mg_with_LOQ',
                       'StockCountry': 'origin'}
 
         # Rename columns and save files
         trim_dat = trim_dat.rename(columns=rename_map).reset_index(drop=True)
+
+        # Drop the US fish
+        trim_dat = trim_dat.query("origin == 'Canada'")
         trim_dat.to_csv(os.path.join(".", f"{year}", f"{site}{year}.csv"), 
                         index=False)
 
